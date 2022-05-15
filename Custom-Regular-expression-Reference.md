@@ -31,7 +31,7 @@ example:<br>
 
 There is only one function in this script:
 
-`boolean matchRegex(String Regex, String StringToTest)`
+`boolean matchExpr(String Regex, String StringToTest)`
 
 `String Regex` : Regular expression to check string <br>
 `String StringToTest` : Some string to check
@@ -52,7 +52,8 @@ An operator performs some operation on single or multiple operands (data value) 
 | ? : | Ternary | The ternary operator starts with conditional expression followed by the ? operator. The second part (after ? and before :) will be executed if the condition turns out to be true. Suppose, the condition returns false, then the third part (after :) will be executed. |
 
 ## Prefix Data set
-Information about alarm data received from other devices.
+Information about alarm data received from other devices. <br>
+**WARNING:** You must enclose it in quotation marks like a normal string. (example: `'$APP_NAME'`)
 
 | Expression | Name | Description |
 | -- | -- | -- |
@@ -63,9 +64,20 @@ Information about alarm data received from other devices.
 | `$DEVICE_NAME` | Device name | The name of the device that sent the notification. It usually takes the form of "manufacturer" + "device name", and you can find the name of this device in the "Pair Devices" function. |
 | `$DATE` | Date | The time the notification was sent. It is expressed in the form of "yyyy-MM-dd HH:mm:ss". |
 
-
 ## Examples
 
-__1.__
+__1.__ `matchExpr('$TITLE', 'Hello*') || matchExpr('$DEVICE_NAME', 'Pixel*')` <br>
+True if the subject of the received notification data contains "Hello" or the device name contains "Pixel", false otherwise
 
-``
+__2__ `'$APP_NAME' == "WhatsApp"` <br>
+True if the name of the app is "WhatsApp", false otherwise
+
+__3__ `matchExpr('$CONTENT', matchExpr('$CONTENT', '^.*-.*$') ? '^[1-9]\d{2}-\d{3}-\d{4}' : '^[1-9]\d{2}\s\d{3}\s\d{4}')` <br>
+
+We can decompose this into two processes: <br>
+
+If `$CONTENT` contains a "-" character:<br>
+Checking a regular expression of the form "###-####-####"<br>
+
+Otherwise : <br>
+Checking for regular expressions of the form "### #### ####"<br>
